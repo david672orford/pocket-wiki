@@ -57,7 +57,7 @@ H1, H2, H3, H4, H5, H6, LABEL {
 	font-weight: bold;
 	}
 H2, H3, H4, H5, H6 {
-	margin: 1em 0 0 0;
+	margin: 1em 0 .2em 0;
 	}
 H2:first-child {
 	margin-top: 0;
