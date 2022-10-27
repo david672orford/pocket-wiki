@@ -83,6 +83,9 @@ TH, TD {
 	border: thin solid black;
 	padding: .4em .5em;
 	}
+TH {
+	background-color: #f0f0f0;
+	}
 
 UL, OL {
 	margin: 0 0 .5em 1.5em;
