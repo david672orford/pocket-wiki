@@ -68,6 +68,9 @@ H1 {
 H2 {
 	font-size: 110%;
 	}
+H3, H4, H5, H6 {
+	font-size: 100%;
+	}
 P {
 	margin-bottom: 0.5em;
 	}
