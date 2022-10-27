@@ -1,3 +1,4 @@
+# https://hub.docker.com/_/python
 #FROM python:3.8.0-alpine3.10
 FROM python:3.11.0-alpine3.16
 MAINTAINER David Chappell <David.Chappell@trincoll.edu>
