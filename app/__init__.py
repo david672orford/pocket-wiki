@@ -14,6 +14,7 @@ default_config = dict(
 	)
 app.config.from_mapping(**default_config)
 app.config.from_pyfile('config.py')
+app.wiki_root = os.path.join(app.instance_path, "wiki")
 
 error_count = 0
 for item in default_config.keys():
@@ -71,8 +72,8 @@ class WikiPage(object):
 			default_title = split_path[-1]
 
 		# Make sure the Markdown file really is in our instance directory
-		path = os.path.realpath(os.path.join(app.instance_path, path))
-		if not path.startswith(app.instance_path):
+		path = os.path.realpath(os.path.join(app.wiki_root, path))
+		if not path.startswith(app.wiki_root):
 			abort(403)	# forbidden
 
 		self.path = path
@@ -145,8 +146,8 @@ def page(path):
 @app.route('/sitemap')
 def sitemap():
 	pages = []
-	for path in glob(app.instance_path + "/**/*.md", recursive=True):
-		href = path[len(app.instance_path)+1:-3]		# cut off instance_path and ".md"
+	for path in glob(app.wiki_root + "/**/*.md", recursive=True):
+		href = path[len(app.wiki_root)+1:-3]		# cut off wiki_root and ".md"
 		if href.endswith("/index"):
 			href = href[:-5]
 		page = WikiPage(wiki, href)

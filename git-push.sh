@@ -1,5 +1,5 @@
 #! /bin/sh -e
-cd `dirname $0`/instance
+cd `dirname $0`/instance/wiki
 if [ ! -d .git ]
 	then
 	echo "Instance directory is not a Git repository."
