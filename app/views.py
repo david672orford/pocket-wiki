@@ -3,7 +3,7 @@ from glob import glob
 from operator import itemgetter
 
 from . import app
-from .wiki import Wiki
+from .wiki import Wiki, WikiPage
 
 wiki = Wiki(app.wiki_root)
 
@@ -46,7 +46,8 @@ def sitemap():
 		href = path[len(app.wiki_root)+1:-3]		# cut off wiki_root and ".md"
 		if href.endswith("/index"):
 			href = href[:-5]
-		page = WikiPage(wiki, href)
+		page = WikiPage(wiki)
+		page.load(href)
 		pages.append((page.meta['title'], href))
 	pages = sorted(pages, key=itemgetter(1))
 	return render_template("sitemap.html", page=DummyPage("Sitemap"), pages=pages)
