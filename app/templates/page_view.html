@@ -1,4 +1,15 @@
 {% extends "base.html" %}
+
+{% block head %}
+{% if page.uses_pygments %}
+<link rel="stylesheet" href="/static/pygments-default.css" type="text/css">
+{% endif %}
+{% if page.uses_mermaid %}
+<script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true });</script>
+{% endif %}
+{% endblock %}
+
 {% block content -%}
 <form action="{{request.path}}">
 <header>
@@ -11,9 +22,9 @@
 	<button type="submit" name="action" value="edit">Edit</button>
 </header>
 <main>
-	<article>
-		{{ page.render()|safe }}
-	</article>
+<article>
+{{ page.html|safe }}
+</article>
 </main>
 </form>
 {%- endblock %}
