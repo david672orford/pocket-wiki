@@ -37,9 +37,9 @@ class Wiki(object):
 		html = self.cleaner.clean_html(html)
 
 		# FIXME: this is a hack
-		assert html.startswith("<div>")
-		assert html.endswith("</div>")
-		html = html[5:-6] + "\n"
+		#assert html.startswith("<div>")
+		#assert html.endswith("</div>")
+		#html = html[5:-6] + "\n"
 
 		return html
 
