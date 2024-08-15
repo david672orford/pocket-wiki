@@ -15,9 +15,9 @@
 <header>
 	<h1>
 	{% for text, href in breadcrumbs -%}
-	{% if loop.index0 != 0 %} 🡒 {% endif -%}<a href="{{href}}">{{text}}</a>
+	{% if loop.index0 != 0 %} ➜ {% endif -%}<a href="{{href}}">{{text}}</a>
 	{%- endfor %}
-	🡒 {{ page.meta['title'] }}
+	➜ {{ page.meta['title'] }}
 	</h1>
 	<button type="submit" name="action" value="edit">Edit</button>
 </header>
