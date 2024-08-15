@@ -4,6 +4,5 @@ MarkupSafe==1.1.1
 Markdown==3.1.1
 PyYAML==5.1.2
 Pygments==2.2.0
-lxml==4.6.3
 lxml-html-clean==0.1.1
 git+https://github.com/david672orford/wsgi_door
