@@ -8,10 +8,10 @@ class Wiki(object):
 	def __init__(self, wiki_root):
 		self.wiki_root = wiki_root
 		self.markdown = markdown.Markdown(extensions=[
-			'tables',
-			'codehilite',
-			'fenced_code',
-			'smarty',
+			"tables",
+			"codehilite",
+			"fenced_code",
+			"smarty",
 			InlineMermaidExtension(),
 			])
 		self.cleaner = Cleaner(
@@ -61,7 +61,7 @@ class WikiPage(object):
 		# 1) The path of the actual Markdown file
 		# 2) The names of the folders to reach it (for use as breadcrumbs)
 		# 3) The last component of the path which the user chose (as the initial title)
-		split_path = path.split('/')
+		split_path = path.split("/")
 		if path.endswith("/"):					# "animals/elephants/"
 			self.folders = split_path[:-2]
 			path += "index.md"
@@ -95,8 +95,8 @@ class WikiPage(object):
 			self.content = ""
 			self.is_new = True
 
-		if not 'title' in self.meta:
- 			self.meta['title'] = default_title.capitalize().replace("_"," ").replace("-", " ")
+		if not "title" in self.meta:
+			self.meta["title"] = default_title.capitalize().replace("_"," ").replace("-", " ")
 
 	# Convert the wiki page body from Markdown to an HTML fragment
 	def render(self):
@@ -109,9 +109,9 @@ class WikiPage(object):
 			folder = os.path.dirname(self.path)
 			if not os.path.exists(folder):
 				os.makedirs(folder)
-		with open(self.path, 'w', encoding='utf-8') as f:
-			f.write('---\n')
+		with open(self.path, "w", encoding="utf-8") as f:
+			f.write("---\n")
 			f.write(yaml.dump(self.meta))
-			f.write('---\n')
-			f.write(self.content.replace('\r\n','\n'))
+			f.write("---\n")
+			f.write(self.content.replace("\r\n","\n"))
 
