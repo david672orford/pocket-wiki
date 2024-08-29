@@ -11,7 +11,7 @@
 {% endblock %}
 
 {% block content -%}
-<form action="{{request.path}}">
+<form class="view" action="{{request.path}}">
 <header>
 	<h1>
 	{% for text, href in breadcrumbs -%}

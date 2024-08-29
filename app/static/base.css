@@ -35,6 +35,11 @@ BODY > FORM > HEADER > H1 {
 	font-weight: inherit;
 	line-height: 150%;
 	}
+@media print {
+	BODY > FORM.view > HEADER > BUTTON {
+		display: none;
+		}
+	}
 BODY > FORM.edit > HEADER > H1 {
 	padding: .3em;
 	}
