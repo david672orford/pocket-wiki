@@ -25,7 +25,7 @@ class Wiki(object):
 				"table", "thead", "tbody", "tr", "th", "td",
 				),	
 			remove_unknown_tags = False,
-			safe_attrs = set(["class", "href", "src", "alt"]),
+			safe_attrs = set(["class", "style", "href", "src", "alt"]),
 			)
 
 	# Convert Markdown to HTML
