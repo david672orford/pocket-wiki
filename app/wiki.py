@@ -17,7 +17,7 @@ class Wiki(object):
 		self.cleaner = Cleaner(
 			allow_tags = (
 				"a", "img",
-				"h1", "h2", "h3",
+				"h1", "h2", "h3", "h4", "h5", "h6",
 				"strong", "em", "b", "i", "sub", "sup",
 				"p", "pre", "div", "blockquote",
 				"br", "hr",
